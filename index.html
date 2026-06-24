@@ -60,13 +60,20 @@
   .crow .ci{ width:40px; height:40px; border-radius:11px; background:rgba(34,211,238,0.12); display:flex; align-items:center; justify-content:center; font-size:18px; flex:none; }
   .crow b{ display:block; font-size:14px; font-weight:500; }
   .crow span{ font-size:12.5px; color:var(--muted); }
+  /* form */
+  #cform label{ display:block; font-size:12.5px; color:var(--muted); margin:14px 0 6px; }
+  #cform label:first-of-type{ margin-top:0; }
+  #cform input, #cform textarea{ width:100%; background:#0b1020; border:1px solid var(--line); border-radius:11px; padding:12px 14px; color:var(--text); font-family:inherit; font-size:14px; outline:none; transition:border-color .15s; }
+  #cform input:focus, #cform textarea:focus{ border-color:var(--cyan); }
+  #cform textarea{ resize:vertical; }
   /* footer */
   footer{ border-top:1px solid var(--line); padding:30px 0 40px; }
   .foot-in{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:flex-end; }
   .legal{ font-size:12px; color:#5f6b8a; line-height:1.8; }
   .dots circle{ animation:pulse 2.4s ease-in-out infinite; }
   @keyframes pulse{ 0%,100%{ r:2; opacity:.6 } 50%{ r:2.8; opacity:1 } }
-  @media(max-width:640px){ .nav-links{ display:none; } .hero{ padding:54px 0 40px; } }
+  .cgrid{ display:grid; grid-template-columns:1.4fr 1fr; gap:22px; align-items:start; }
+  @media(max-width:640px){ .nav-links{ display:none; } .hero{ padding:54px 0 40px; } .cgrid{ grid-template-columns:1fr; } .feat{ padding:24px; } }
 </style>
 </head>
 <body>
@@ -133,12 +140,26 @@
 
 <section id="contact"><div class="wrap">
   <div class="eyebrow">تواصل</div>
-  <h2>جاهزين نسمع منك</h2>
-  <p class="sub">راسلنا وبنرجّع لك بأسرع وقت.</p>
-  <div class="contact">
-    <a href="mailto:alsh7im@gmail.com" class="crow"><div class="ci">✉️</div><div><b>البريد</b><span>alsh7im@gmail.com</span></div></a>
-    <a href="tel:+971501116689" class="crow"><div class="ci">📞</div><div><b>الهاتف</b><span class="lat">+971 50 111 6689</span></div></a>
-    <div class="crow"><div class="ci">📍</div><div><b>الموقع</b><span>أبوظبي، الإمارات العربية المتحدة</span></div></div>
+  <h2>عندك استفسار؟</h2>
+  <p class="sub">عبّي النموذج وبنرجّع لك بأسرع وقت.</p>
+  <div class="cgrid">
+    <form id="cform" style="background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:24px;">
+      <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+      <label>الاسم</label>
+      <input id="f-name" type="text" placeholder="اسمك" required>
+      <label>البريد الإلكتروني</label>
+      <input id="f-email" type="email" placeholder="بريدك للتواصل" required>
+      <label>رسالتك</label>
+      <textarea id="f-msg" rows="4" placeholder="كيف نقدر نساعدك؟" required></textarea>
+      <button type="submit" id="f-btn" class="btn btn-cyan" style="width:100%;border:none;margin-top:14px;">إرسال الاستفسار</button>
+      <div id="f-ok" style="display:none;color:#22d3ee;font-size:13.5px;margin-top:12px;text-align:center;">✓ وصلنا استفسارك — بنتواصل معك قريبًا 🌟</div>
+      <div id="f-err" style="display:none;color:#ff8b8b;font-size:13px;margin-top:12px;text-align:center;">صار خطأ، حاول مرة ثانية.</div>
+    </form>
+    <div style="display:flex;flex-direction:column;gap:13px;">
+      <div class="crow"><div class="ci">📍</div><div><b>الموقع</b><span>أبوظبي، الإمارات العربية المتحدة</span></div></div>
+      <div class="crow"><div class="ci">🕘</div><div><b>أوقات العمل</b><span>الأحد - الخميس · 9ص - 6م</span></div></div>
+      <div class="crow"><div class="ci">⚡</div><div><b>الرد</b><span>عادة خلال يوم عمل</span></div></div>
+    </div>
   </div>
 </div></section>
 
@@ -151,5 +172,34 @@
   <div class="legal"><a href="#" style="color:#22d3ee;">سياسة الخصوصية</a> · <a href="#" style="color:#22d3ee;">شروط الاستخدام</a></div>
 </div></footer>
 
+<script>
+(function(){
+  var form = document.getElementById('cform');
+  var ENDPOINT = 'https://dbcpbswdicenhzrkievw.supabase.co/functions/v1/contact-form';
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = document.getElementById('f-btn');
+    var ok = document.getElementById('f-ok'), err = document.getElementById('f-err');
+    ok.style.display = 'none'; err.style.display = 'none';
+    btn.disabled = true; btn.textContent = 'جارٍ الإرسال...';
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('f-name').value,
+        email: document.getElementById('f-email').value,
+        message: document.getElementById('f-msg').value,
+        website: document.getElementById('hp').value
+      })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      btn.disabled = false; btn.textContent = 'إرسال الاستفسار';
+      if (d && d.ok) { form.reset(); ok.style.display = 'block'; }
+      else { err.style.display = 'block'; }
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = 'إرسال الاستفسار'; err.style.display = 'block';
+    });
+  });
+})();
+</script>
 </body>
 </html>
