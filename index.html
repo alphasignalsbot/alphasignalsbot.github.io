@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Signals — حلول تقنية ومنتجات ذكية للأعمال</title>
+<meta name="description" content="Alpha Signals Information Technology Consultancy — شركة إماراتية لاستشارات وتطوير الحلول التقنية. منتجاتنا تشمل رَدّ، الصندوق الموحّد لرسائل المتاجر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#0b1020; --ink2:#121a2e; --cyan:#22d3ee; --violet:#7c5cff; --blue:#4d8bff; --text:#eaf0ff; --muted:#8b96b8; --line:rgba(255,255,255,0.07); }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--ink); color:var(--text); font-family:'Tajawal',system-ui,sans-serif; line-height:1.7; overflow-x:hidden; }
+  .lat{ font-family:'Space Grotesk',sans-serif; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 22px; }
+  /* nav */
+  nav{ position:sticky; top:0; z-index:50; background:rgba(11,16,32,0.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .nav-in{ display:flex; justify-content:space-between; align-items:center; padding:15px 0; }
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:600; letter-spacing:.4px; font-size:17px; }
+  .nav-links{ display:flex; gap:24px; font-size:14px; color:var(--muted); }
+  .nav-links a:hover{ color:var(--text); }
+  .btn{ display:inline-block; border-radius:11px; padding:12px 22px; font-size:14px; font-weight:500; cursor:pointer; transition:transform .15s, opacity .15s; }
+  .btn:active{ transform:scale(.97); }
+  .btn-cyan{ background:var(--cyan); color:#06222a; }
+  .btn-ghost{ border:1px solid rgba(255,255,255,0.2); color:var(--text); }
+  /* hero */
+  .hero{ position:relative; padding:80px 0 64px; overflow:hidden; }
+  .wave{ position:absolute; top:90px; left:-5%; width:110%; height:120px; opacity:.18; }
+  .wave path{ stroke:var(--cyan); stroke-width:2; fill:none; stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 3.5s ease forwards; }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .pill{ display:inline-block; font-size:12px; color:var(--cyan); border:1px solid rgba(34,211,238,0.35); border-radius:999px; padding:6px 15px; margin-bottom:20px; }
+  h1{ font-size:clamp(30px,6vw,52px); font-weight:800; line-height:1.25; margin-bottom:18px; }
+  h1 span{ color:var(--cyan); }
+  .lead{ font-size:clamp(15px,2.4vw,18px); color:var(--muted); max-width:620px; margin-bottom:28px; }
+  .cta{ display:flex; gap:12px; flex-wrap:wrap; }
+  /* sections */
+  section{ padding:54px 0; }
+  .eyebrow{ font-size:13px; color:var(--cyan); margin-bottom:10px; }
+  h2{ font-size:clamp(24px,4vw,34px); font-weight:700; margin-bottom:14px; }
+  .sub{ color:var(--muted); max-width:640px; margin-bottom:34px; font-size:15px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+  .card{ background:var(--ink2); border:1px solid var(--line); border-radius:16px; padding:24px; transition:transform .18s, border-color .18s; }
+  .card:hover{ transform:translateY(-4px); border-color:rgba(34,211,238,0.3); }
+  .ico{ width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; font-size:22px; }
+  .card h3{ font-size:18px; font-weight:700; margin-bottom:7px; }
+  .card p{ color:var(--muted); font-size:14px; }
+  .tag{ display:inline-block; font-size:11px; padding:3px 10px; border-radius:999px; margin-top:12px; }
+  /* product highlight */
+  .feat{ background:linear-gradient(180deg,#121a2e,#0d1424); border:1px solid rgba(124,92,255,0.22); border-radius:22px; padding:38px; display:flex; gap:30px; align-items:center; flex-wrap:wrap; }
+  .feat-txt{ flex:1; min-width:240px; }
+  .radd-logo{ width:64px; height:64px; border-radius:18px; background:rgba(124,92,255,0.16); display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; color:#a99cff; margin-bottom:16px; }
+  .chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+  .chip{ font-size:12px; color:var(--muted); background:rgba(255,255,255,0.05); border-radius:999px; padding:6px 13px; }
+  /* contact */
+  .contact{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .crow{ display:flex; align-items:center; gap:13px; background:var(--ink2); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .crow .ci{ width:40px; height:40px; border-radius:11px; background:rgba(34,211,238,0.12); display:flex; align-items:center; justify-content:center; font-size:18px; flex:none; }
+  .crow b{ display:block; font-size:14px; font-weight:500; }
+  .crow span{ font-size:12.5px; color:var(--muted); }
+  /* footer */
+  footer{ border-top:1px solid var(--line); padding:30px 0 40px; }
+  .foot-in{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:flex-end; }
+  .legal{ font-size:12px; color:#5f6b8a; line-height:1.8; }
+  .dots circle{ animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ r:2; opacity:.6 } 50%{ r:2.8; opacity:1 } }
+  @media(max-width:640px){ .nav-links{ display:none; } .hero{ padding:54px 0 40px; } }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 32 32" class="dots">
+      <circle cx="16" cy="6" r="2.3" fill="#22d3ee"/><circle cx="24.5" cy="9.5" r="2.3" fill="#4d8bff"/><circle cx="28" cy="16" r="2.3" fill="#7c5cff"/><circle cx="24.5" cy="22.5" r="2.3" fill="#7c5cff"/><circle cx="16" cy="26" r="2.3" fill="#22d3ee"/><circle cx="7.5" cy="22.5" r="2.3" fill="#4d8bff"/><circle cx="4" cy="16" r="2.3" fill="#7c5cff"/><circle cx="7.5" cy="9.5" r="2.3" fill="#22d3ee"/>
+    </svg>
+    <span class="lat">ALPHA SIGNALS</span>
+  </div>
+  <div class="nav-links"><a href="#services">خدماتنا</a><a href="#products">منتجاتنا</a><a href="#about">عن الشركة</a><a href="#contact">تواصل</a></div>
+  <a href="#contact" class="btn btn-cyan" style="padding:9px 18px;">تواصل معنا</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 H 220 L 250 20 L 280 100 L 310 40 L 335 80 L 360 60 H 560 L 590 28 L 620 96 L 648 48 L 672 72 L 696 60 H 1200"/></svg>
+  <div style="position:relative;">
+    <span class="pill">حلول تقنية · أبوظبي، الإمارات</span>
+    <h1>نبني منتجات ذكية<br><span>تخلّي أعمالك أسرع</span></h1>
+    <p class="lead">Alpha Signals شركة إماراتية متخصّصة في استشارات وتطوير الحلول التقنية — نصمّم ونبني تطبيقات ومنصّات تخدم التجار والشركات وتبسّط أعمالهم اليومية.</p>
+    <div class="cta"><a href="#contact" class="btn btn-cyan">ابدأ مشروعك</a><a href="#products" class="btn btn-ghost">شوف منتجاتنا</a></div>
+  </div>
+</div></header>
+
+<section id="services"><div class="wrap">
+  <div class="eyebrow">ماذا نقدّم</div>
+  <h2>خدماتنا</h2>
+  <p class="sub">من الفكرة إلى منتج يشتغل — نغطّي رحلتك التقنية كاملة.</p>
+  <div class="grid">
+    <div class="card"><div class="ico" style="background:rgba(34,211,238,0.14);color:#22d3ee;">⚙️</div><h3>تطوير التطبيقات</h3><p>تطبيقات جوال وويب تُبنى حسب احتياج عملك، بجودة وأداء عاليين.</p></div>
+    <div class="card"><div class="ico" style="background:rgba(124,92,255,0.16);color:#a99cff;">💬</div><h3>حلول المراسلة</h3><p>أنظمة تجمع قنوات التواصل وتنظّم رسائل العملاء في مكان واحد.</p></div>
+    <div class="card"><div class="ico" style="background:rgba(77,139,255,0.16);color:#7fb0ff;">🧩</div><h3>استشارات تقنية</h3><p>نساعدك تختار التقنية الصح وتبني حلولًا قابلة للتوسّع وآمنة.</p></div>
+  </div>
+</div></section>
+
+<section id="products"><div class="wrap">
+  <div class="eyebrow">منتجاتنا</div>
+  <h2>منتج نفخر فيه</h2>
+  <p class="sub">حلول جاهزة بنيناها لتخدم التجار مباشرة.</p>
+  <div class="feat">
+    <div class="feat-txt">
+      <div class="radd-logo">رَدّ</div>
+      <h3 style="font-size:22px;font-weight:800;margin-bottom:8px;">رَدّ — الصندوق الموحّد</h3>
+      <p style="color:var(--muted);font-size:15px;">تطبيق يجمع كل رسائل متجرك من واتساب وتلقرام وغيرها في صندوق واحد، عشان ترد على عملائك من مكان واحد — بسرعة وتنظيم واحترافية.</p>
+      <div class="chips"><span class="chip">واتساب</span><span class="chip">تلقرام</span><span class="chip">فواتير</span><span class="chip">طلبات</span><span class="chip">تقارير</span></div>
+    </div>
+    <div style="flex:none;width:150px;height:150px;border-radius:24px;background:radial-gradient(circle at 30% 30%,#7c5cff,#3a2f8f);display:flex;align-items:center;justify-content:center;">
+      <span style="font-size:54px;font-weight:800;color:#fff;">رَدّ</span>
+    </div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="eyebrow">من نحن</div>
+  <h2>شركة تقنية إماراتية</h2>
+  <p class="sub" style="max-width:720px;">Alpha Signals Information Technology Consultancy — مرخّصة في أبوظبي ومتخصّصة في بناء المنتجات الرقمية. هدفنا نوفّر للأعمال أدوات بسيطة وقوية تساعدهم يكبرون، مع التزام كامل بالخصوصية وأمان البيانات.</p>
+  <div class="grid">
+    <div class="card"><h3 style="color:#22d3ee;">+ الخصوصية أولًا</h3><p>نحمي بيانات عملائك ببنية آمنة وتشفير ومعايير حديثة.</p></div>
+    <div class="card"><h3 style="color:#a99cff;">+ صُنع محلي</h3><p>منتجات تفهم السوق الخليجي وتدعم العربية بالكامل.</p></div>
+    <div class="card"><h3 style="color:#7fb0ff;">+ دعم قريب</h3><p>فريق يرد عليك ويطوّر الحلول معك خطوة بخطوة.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="eyebrow">تواصل</div>
+  <h2>جاهزين نسمع منك</h2>
+  <p class="sub">راسلنا وبنرجّع لك بأسرع وقت.</p>
+  <div class="contact">
+    <a href="mailto:alsh7im@gmail.com" class="crow"><div class="ci">✉️</div><div><b>البريد</b><span>alsh7im@gmail.com</span></div></a>
+    <a href="tel:+971501116689" class="crow"><div class="ci">📞</div><div><b>الهاتف</b><span class="lat">+971 50 111 6689</span></div></a>
+    <div class="crow"><div class="ci">📍</div><div><b>الموقع</b><span>أبوظبي، الإمارات العربية المتحدة</span></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot-in">
+  <div class="legal">
+    <strong class="lat" style="color:#8b96b8;">Alpha Signals Information Technology Consultancy</strong><br>
+    رخصة اقتصادية رقم CN-6578595 · أبوظبي، الإمارات العربية المتحدة<br>
+    © 2026 Alpha Signals. جميع الحقوق محفوظة.
+  </div>
+  <div class="legal"><a href="#" style="color:#22d3ee;">سياسة الخصوصية</a> · <a href="#" style="color:#22d3ee;">شروط الاستخدام</a></div>
+</div></footer>
+
+</body>
+</html>
