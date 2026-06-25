@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>رَدّ أدمن — تعيين كلمة المرور</title>
+<style>
+  :root { --vio:#7c5cff; --vio2:#5b46cf; --bg:#0d0b1f; --card:#181530; --line:rgba(255,255,255,.09); --txt:#f3f1ff; --sub:#9a95ba; --green:#2dd4a7; --red:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(900px 500px at 70% -10%, #221a44 0%, var(--bg) 55%); color:var(--txt); font-family:system-ui,'Segoe UI',Tahoma,sans-serif; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .card { width:100%; max-width:400px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:30px 26px; box-shadow:0 24px 60px rgba(0,0,0,.4); }
+  .logo { width:54px; height:54px; border-radius:15px; background:linear-gradient(160deg,#8e7bff,var(--vio2)); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:24px; margin:0 auto 16px; }
+  h1 { font-size:20px; text-align:center; margin:0 0 4px; }
+  .sub { color:var(--sub); font-size:13px; text-align:center; margin:0 0 22px; }
+  label { font-size:12.5px; color:var(--sub); display:block; margin:14px 0 6px; }
+  input { width:100%; background:#0f0d24; border:1px solid var(--line); border-radius:11px; padding:13px 14px; color:var(--txt); font-size:15px; outline:none; }
+  input:focus { border-color:var(--vio); }
+  button { width:100%; margin-top:22px; background:linear-gradient(160deg,#8e7bff,var(--vio2)); border:none; color:#fff; font-size:15px; font-weight:700; border-radius:12px; padding:14px; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:default; }
+  .msg { margin-top:16px; font-size:13px; text-align:center; padding:11px; border-radius:10px; display:none; }
+  .msg.ok { display:block; background:rgba(45,212,167,.14); color:var(--green); }
+  .msg.err { display:block; background:rgba(255,107,107,.14); color:var(--red); }
+  .hint { color:var(--sub); font-size:11.5px; text-align:center; margin-top:18px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">رَ</div>
+    <h1>رَدّ أدمن</h1>
+    <p class="sub">عيّن كلمة المرور لحسابك الإداري</p>
+
+    <div id="form">
+      <label>كلمة المرور الجديدة</label>
+      <input id="p1" type="password" placeholder="٨ أحرف على الأقل" autocomplete="new-password" />
+      <label>تأكيد كلمة المرور</label>
+      <input id="p2" type="password" placeholder="أعد كتابتها" autocomplete="new-password" />
+      <button id="btn" disabled>تحقّق من الرابط…</button>
+    </div>
+    <div id="msg" class="msg"></div>
+    <p class="hint">بعد التعيين، افتح تطبيق <b>رَدّ أدمن</b> على الكمبيوتر وسجّل دخولك بهذا الإيميل وكلمة المرور.</p>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
+    const SUPABASE_URL = 'https://dbcpbswdicenhzrkievw.supabase.co';
+    const KEY = 'sb_publishable_UFmHVeky7KnZ7jTWpab-ow_aiDIE5n6';
+    const sb = createClient(SUPABASE_URL, KEY, { auth: { detectSessionInUrl: true, flowType: 'implicit' } });
+    const btn = document.getElementById('btn'), p1 = document.getElementById('p1'), p2 = document.getElementById('p2'), msg = document.getElementById('msg');
+    function show(t, ok) { msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+    // انتظر التقاط الجلسة من رابط البريد
+    let ready = false;
+    async function check() {
+      const { data } = await sb.auth.getSession();
+      if (data && data.session) { ready = true; btn.disabled = false; btn.textContent = 'حفظ كلمة المرور'; }
+      else { btn.textContent = 'الرابط غير صالح أو منتهي'; }
+    }
+    sb.auth.onAuthStateChange((e, s) => { if (s) { ready = true; btn.disabled = false; btn.textContent = 'حفظ كلمة المرور'; } });
+    setTimeout(check, 1200);
+
+    btn.onclick = async () => {
+      if (!ready) return;
+      if (p1.value.length < 8) return show('كلمة المرور قصيرة (٨ أحرف على الأقل)', false);
+      if (p1.value !== p2.value) return show('كلمتا المرور غير متطابقتين', false);
+      btn.disabled = true; btn.textContent = 'يحفظ…';
+      const { error } = await sb.auth.updateUser({ password: p1.value });
+      if (error) { btn.disabled = false; btn.textContent = 'حفظ كلمة المرور'; return show('تعذّر الحفظ: ' + error.message, false); }
+      document.getElementById('form').style.display = 'none';
+      show('✓ تم تعيين كلمة المرور! افتح تطبيق رَدّ أدمن وسجّل دخولك.', true);
+    };
+  </script>
+</body>
+</html>
